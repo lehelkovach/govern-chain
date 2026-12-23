@@ -70,7 +70,7 @@ your philosophy for you.
 
 | # | Question | Why it forks the build |
 |---|---|---|
-| P1 | **What confers standing?** One verified human, one voice? Stake? Demonstrated competence in the domain? Being an affected party? | Decides whether HumanKey's proof-of-personhood is *sufficient* for enfranchisement or merely *necessary*. Changes the identity integration entirely. |
+| P1 | **What confers standing?** One verified human, one voice? Stake? Demonstrated competence in the domain? Being an affected party? | Decides whether controller evidence (a HumanKey receipt) plus an external personhood proof is *sufficient* for enfranchisement or merely *necessary*. Changes the identity integration entirely. |
 | P2 | **May reputation weight a vote?** The whitepaper says "reputation-aware governance"; equal suffrage says no. | This is the sharpest liberal tension in the stub. If yes, reputation needs a provenance-bearing definition and an appeal path. If no, reputation may only *route attention*, never *count*. |
 | P3 | **What does a constitutional overlay constrain, and who amends it?** | Determines whether the constitution is data inside the graph (amendable by the same process it governs) or a separate artifact with a higher bar. Branch semantics differ completely. |
 | P4 | **What is legitimacy?** Procedural (the process was followed), consent-based (the bound parties agreed), or outcome-based? | Decides what a `Decision` object must carry to be valid, and what makes one void. |
