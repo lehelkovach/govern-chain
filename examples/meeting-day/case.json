@@ -1,0 +1,55 @@
+{
+  "format": "govern-chain.case/1",
+  "note": "Disposable simulation setting (see docs/SOVEREIGNTY-WHITEPAPER.md). Synthetic data only. No roster, no members, no credentials: standing is R3+ and lives outside this graph.",
+  "polity": {
+    "id": "coop-a",
+    "charterRef": "charter@1"
+  },
+  "franchise": {
+    "id": "coop-a-franchise",
+    "polity": "coop-a",
+    "policyRef": "franchise-policy@1"
+  },
+  "motions": [
+    {
+      "motion": {
+        "id": "meeting-day",
+        "revision": 1,
+        "polity": "coop-a",
+        "text": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening.",
+        "requestedEffect": "Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00."
+      },
+      "snapshot": "snapshots/meeting-day@1.json",
+      "pin": {
+        "commit": "2580d3144294b6918289e1f94a3eb7b6577a6015704d2225bd8b8a7708803ac5",
+        "evaluatorId": "grounded-semantics",
+        "evaluatorVersion": "1.0.0"
+      },
+      "selection": {
+        "argumentRef": "a-for",
+        "reportedLabel": "undecided",
+        "source": "case.json: the proposer's stated reason for the motion"
+      }
+    },
+    {
+      "motion": {
+        "id": "meeting-day",
+        "revision": 2,
+        "polity": "coop-a",
+        "text": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter.",
+        "requestedEffect": "Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00, effective from the first meeting of the next quarter."
+      },
+      "snapshot": "snapshots/meeting-day@2.json",
+      "pin": {
+        "commit": "273905bd937010272f509f0b3d491278b89d496fc0bdc8930074e3bcd7e8b86c",
+        "evaluatorId": "grounded-semantics",
+        "evaluatorVersion": "1.0.0"
+      },
+      "selection": {
+        "argumentRef": "a-for",
+        "reportedLabel": "accepted",
+        "source": "case.json: the proposer's stated reason for the motion, as revised"
+      }
+    }
+  ]
+}
