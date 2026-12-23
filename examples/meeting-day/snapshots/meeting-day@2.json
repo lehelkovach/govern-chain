@@ -1,0 +1,272 @@
+{
+  "format": "govern-chain.fixture-snapshot/1",
+  "fixtureRevision": "meeting-day@2",
+  "commit": "273905bd937010272f509f0b3d491278b89d496fc0bdc8930074e3bcd7e8b86c",
+  "evaluator": {
+    "id": "grounded-semantics",
+    "version": "1.0.0"
+  },
+  "claims": [
+    {
+      "id": "c-motion",
+      "text": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter.",
+      "basis": "derived",
+      "sources": [],
+      "label": "established"
+    },
+    {
+      "id": "c-attendance",
+      "text": "Attendance at the Tuesday meeting fell below quorum in four of the last six months.",
+      "basis": "sourced",
+      "sources": [
+        "ev-minutes-2026h1"
+      ],
+      "label": "established"
+    },
+    {
+      "id": "c-time-no-longer-serves",
+      "text": "The Tuesday evening slot no longer serves the membership.",
+      "basis": "derived",
+      "sources": [],
+      "label": "established"
+    },
+    {
+      "id": "c-availability",
+      "text": "A majority of members are available on Thursday evenings.",
+      "basis": "sourced",
+      "sources": [
+        "ev-survey-2026",
+        "ev-survey-2026-followup"
+      ],
+      "label": "established"
+    },
+    {
+      "id": "c-childcare",
+      "text": "Childcare at the hall is available on Thursday evenings.",
+      "basis": "assumption",
+      "sources": [],
+      "label": "open"
+    },
+    {
+      "id": "c-council-conflict",
+      "text": "Thursday evenings conflict with the district council meeting that cooperative delegates attend.",
+      "basis": "sourced",
+      "sources": [
+        "ev-council-calendar"
+      ],
+      "label": "defeated"
+    },
+    {
+      "id": "c-stay",
+      "text": "The cooperative keeps its regular meeting on Tuesday evening.",
+      "basis": "derived",
+      "sources": [],
+      "label": "defeated"
+    },
+    {
+      "id": "c-council-moved",
+      "text": "The district council moved its meeting to Monday evenings from January 2027.",
+      "basis": "sourced",
+      "sources": [
+        "ev-council-notice"
+      ],
+      "label": "established"
+    },
+    {
+      "id": "c-no-conflict",
+      "text": "Thursday evenings no longer conflict with the district council meeting.",
+      "basis": "derived",
+      "sources": [],
+      "label": "established"
+    },
+    {
+      "id": "c-survey-excluded",
+      "text": "The availability survey excluded members without an email address.",
+      "basis": "sourced",
+      "sources": [
+        "ev-survey-method-note"
+      ],
+      "label": "established"
+    },
+    {
+      "id": "c-survey-unreliable",
+      "text": "The availability survey does not establish Thursday availability for the membership.",
+      "basis": "derived",
+      "sources": [],
+      "label": "defeated"
+    },
+    {
+      "id": "c-followup",
+      "text": "A follow-up paper survey reached every member without an email address.",
+      "basis": "sourced",
+      "sources": [
+        "ev-survey-2026-followup"
+      ],
+      "label": "established"
+    },
+    {
+      "id": "c-survey-covers",
+      "text": "The combined surveys cover the whole membership.",
+      "basis": "derived",
+      "sources": [],
+      "label": "established"
+    }
+  ],
+  "arguments": [
+    {
+      "id": "a-for",
+      "premises": [
+        "c-attendance",
+        "c-availability",
+        "c-childcare"
+      ],
+      "conclusion": "c-motion",
+      "label": "accepted",
+      "grounding": [
+        {
+          "symbol": "regular meeting",
+          "concept": "coop-a/concept/regular-meeting"
+        },
+        {
+          "symbol": "available",
+          "concept": "coop-a/concept/available-to-attend"
+        }
+      ]
+    },
+    {
+      "id": "a-attendance",
+      "premises": [
+        "c-attendance"
+      ],
+      "conclusion": "c-time-no-longer-serves",
+      "label": "accepted",
+      "grounding": [
+        {
+          "symbol": "quorum",
+          "concept": "coop-a/concept/quorum-bylaw-4.2"
+        }
+      ]
+    },
+    {
+      "id": "a-stay",
+      "premises": [
+        "c-council-conflict"
+      ],
+      "conclusion": "c-stay",
+      "label": "rejected",
+      "grounding": [
+        {
+          "symbol": "district council",
+          "concept": "coop-a/concept/district-council"
+        }
+      ]
+    },
+    {
+      "id": "a-council-moved",
+      "premises": [
+        "c-council-moved"
+      ],
+      "conclusion": "c-no-conflict",
+      "label": "accepted",
+      "grounding": [
+        {
+          "symbol": "district council",
+          "concept": "coop-a/concept/district-council"
+        }
+      ]
+    },
+    {
+      "id": "a-undercut",
+      "premises": [
+        "c-survey-excluded"
+      ],
+      "conclusion": "c-survey-unreliable",
+      "label": "rejected",
+      "grounding": [
+        {
+          "symbol": "availability survey",
+          "concept": "coop-a/concept/survey-2026-10"
+        }
+      ]
+    },
+    {
+      "id": "a-followup",
+      "premises": [
+        "c-followup"
+      ],
+      "conclusion": "c-survey-covers",
+      "label": "accepted",
+      "grounding": [
+        {
+          "symbol": "availability survey",
+          "concept": "coop-a/concept/survey-2026-10"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "type": "SUPPORTS",
+      "from": "a-attendance",
+      "to": "a-for"
+    },
+    {
+      "type": "REBUTS",
+      "from": "a-stay",
+      "to": "a-for"
+    },
+    {
+      "type": "UNDERCUTS",
+      "from": "a-undercut",
+      "to": "a-for"
+    },
+    {
+      "type": "REBUTS",
+      "from": "a-council-moved",
+      "to": "a-stay"
+    },
+    {
+      "type": "REBUTS",
+      "from": "a-followup",
+      "to": "a-undercut"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-minutes-2026h1",
+      "title": "Meeting minutes, January to June 2026 (attendance tallies)",
+      "locator": "fixture://coop-a/minutes/2026-h1",
+      "digest": "sha256:1b6f4c2d9e8a7f30c5d4e3b2a1908f7e6d5c4b3a29181716151413121110ffee"
+    },
+    {
+      "id": "ev-council-calendar",
+      "title": "District council published meeting calendar, 2026",
+      "locator": "fixture://district/council/calendar-2026",
+      "digest": "sha256:2c7a5d3e0f9b8a41d6e5f4c3b2a19080e7d6c5b4a3929281716151413121100a"
+    },
+    {
+      "id": "ev-survey-method-note",
+      "title": "Methodology note attached to the October 2026 availability survey",
+      "locator": "fixture://coop-a/surveys/2026-10/method",
+      "digest": "sha256:3d8b6e4f1a0c9b52e7f6a5d4c3b2a19181f8e7d6c5b4a39392827161514131200b"
+    },
+    {
+      "id": "ev-survey-2026",
+      "title": "October 2026 member availability survey (email)",
+      "locator": "fixture://coop-a/surveys/2026-10/results",
+      "digest": "sha256:4e9c7f5a2b1d0c63f8a7b6e5d4c3b2a292a9f8e7d6c5b4a494938271615141300c"
+    },
+    {
+      "id": "ev-survey-2026-followup",
+      "title": "November 2026 follow-up availability survey (paper)",
+      "locator": "fixture://coop-a/surveys/2026-11/results",
+      "digest": "sha256:5fad8a6b3c2e1d74a9b8c7f6e5d4c3b3a3baa9f8e7d6c5b5a5a49382716151400d"
+    },
+    {
+      "id": "ev-council-notice",
+      "title": "District council notice of meeting-day change, effective January 2027",
+      "locator": "fixture://district/council/notice-2026-11",
+      "digest": "sha256:6abe9b7c4d3f2e85bac9d8a7f6e5d4c4b4cbbaa9f8e7d6c6b6b5a49382716100e"
+    }
+  ]
+}

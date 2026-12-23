@@ -1,0 +1,257 @@
+{
+  "diffVersion": "govern-chain.diff/1",
+  "from": {
+    "motionRef": "meeting-day@1",
+    "commit": "2580d3144294b6918289e1f94a3eb7b6577a6015704d2225bd8b8a7708803ac5",
+    "decisionRef": "decision:a654f345d276027d"
+  },
+  "to": {
+    "motionRef": "meeting-day@2",
+    "commit": "273905bd937010272f509f0b3d491278b89d496fc0bdc8930074e3bcd7e8b86c",
+    "decisionRef": "decision:e540f22b12be4c5a"
+  },
+  "motionText": {
+    "from": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening.",
+    "to": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter."
+  },
+  "requestedEffect": {
+    "from": "Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00.",
+    "to": "Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00, effective from the first meeting of the next quarter."
+  },
+  "evaluator": null,
+  "motionClaimLabel": {
+    "from": "open",
+    "to": "established"
+  },
+  "selection": {
+    "argumentRef": null,
+    "label": {
+      "from": "undecided",
+      "to": "accepted"
+    },
+    "flagsAdded": [],
+    "flagsRemoved": [
+      "SELECTION_CONTESTED",
+      "SELECTION_UNDECIDED"
+    ]
+  },
+  "claims": {
+    "added": [
+      "c-council-moved",
+      "c-followup",
+      "c-no-conflict",
+      "c-survey-covers"
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "ref": "c-availability",
+        "fields": [
+          "label",
+          "sources"
+        ],
+        "from": {
+          "label": "open",
+          "sources": [
+            "ev-survey-2026"
+          ]
+        },
+        "to": {
+          "label": "established",
+          "sources": [
+            "ev-survey-2026",
+            "ev-survey-2026-followup"
+          ]
+        }
+      },
+      {
+        "ref": "c-council-conflict",
+        "fields": [
+          "label"
+        ],
+        "from": {
+          "label": "established"
+        },
+        "to": {
+          "label": "defeated"
+        }
+      },
+      {
+        "ref": "c-motion",
+        "fields": [
+          "label",
+          "text"
+        ],
+        "from": {
+          "label": "open",
+          "text": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening."
+        },
+        "to": {
+          "label": "established",
+          "text": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter."
+        }
+      },
+      {
+        "ref": "c-stay",
+        "fields": [
+          "label"
+        ],
+        "from": {
+          "label": "open"
+        },
+        "to": {
+          "label": "defeated"
+        }
+      },
+      {
+        "ref": "c-survey-unreliable",
+        "fields": [
+          "label"
+        ],
+        "from": {
+          "label": "established"
+        },
+        "to": {
+          "label": "defeated"
+        }
+      }
+    ]
+  },
+  "arguments": {
+    "added": [
+      "a-council-moved",
+      "a-followup"
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "ref": "a-for",
+        "fields": [
+          "grounding",
+          "label"
+        ],
+        "from": {
+          "grounding": [
+            {
+              "symbol": "available",
+              "concept": null,
+              "candidates": [
+                "coop-a/concept/available-on-call",
+                "coop-a/concept/available-to-attend"
+              ]
+            },
+            {
+              "symbol": "regular meeting",
+              "concept": "coop-a/concept/regular-meeting"
+            }
+          ],
+          "label": "undecided"
+        },
+        "to": {
+          "grounding": [
+            {
+              "symbol": "available",
+              "concept": "coop-a/concept/available-to-attend"
+            },
+            {
+              "symbol": "regular meeting",
+              "concept": "coop-a/concept/regular-meeting"
+            }
+          ],
+          "label": "accepted"
+        }
+      },
+      {
+        "ref": "a-stay",
+        "fields": [
+          "label"
+        ],
+        "from": {
+          "label": "accepted"
+        },
+        "to": {
+          "label": "rejected"
+        }
+      },
+      {
+        "ref": "a-undercut",
+        "fields": [
+          "label"
+        ],
+        "from": {
+          "label": "accepted"
+        },
+        "to": {
+          "label": "rejected"
+        }
+      }
+    ]
+  },
+  "edges": {
+    "added": [
+      "REBUTS a-council-moved -> a-stay",
+      "REBUTS a-followup -> a-undercut"
+    ],
+    "removed": []
+  },
+  "evidence": {
+    "added": [
+      "ev-council-notice",
+      "ev-survey-2026",
+      "ev-survey-2026-followup"
+    ],
+    "removed": []
+  },
+  "unresolved": {
+    "added": [],
+    "removed": [
+      {
+        "kind": "ambiguous-grounding",
+        "argumentRef": "a-for",
+        "symbol": "available",
+        "candidates": [
+          "coop-a/concept/available-on-call",
+          "coop-a/concept/available-to-attend"
+        ]
+      },
+      {
+        "kind": "undecided-argument",
+        "argumentRef": "a-for"
+      },
+      {
+        "kind": "missing-evidence",
+        "claimRef": "c-availability",
+        "evidenceRef": "ev-survey-2026"
+      },
+      {
+        "kind": "open-claim",
+        "claimRef": "c-availability"
+      },
+      {
+        "kind": "open-claim",
+        "claimRef": "c-motion"
+      },
+      {
+        "kind": "open-claim",
+        "claimRef": "c-stay"
+      }
+    ]
+  },
+  "complete": {
+    "from": false,
+    "to": true
+  },
+  "stagingBlocked": {
+    "from": true,
+    "to": false
+  },
+  "flags": [
+    "COMMIT_CHANGED",
+    "COMPLETENESS_CHANGED",
+    "MOTION_CLAIM_LABEL_CHANGED",
+    "MOTION_TEXT_CHANGED",
+    "REQUESTED_EFFECT_CHANGED",
+    "SELECTION_LABEL_CHANGED",
+    "STAGING_BLOCK_CHANGED"
+  ]
+}

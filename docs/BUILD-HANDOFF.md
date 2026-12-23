@@ -2,6 +2,16 @@
 
 Start on dev. Read AGENTS.md and [DEV-LADDER](DEV-LADDER.md). The scope of the first implementation PR is R0–R2 only. Keep the illustrative tally below in documentation. No R3–R7 work until the author resolves each dependency in §3 of the ladder.
 
+## Status, 23 December 2026
+
+The first PR is implemented on `dev` in strict TypeScript (ESM, Node ≥ 22, zero runtime dependencies, `typescript` as the only dev dependency, pinned). `npm test` runs 54 tests with Node's built-in runner; `npm run demo -- explain meeting-day` and `npm run demo -- diff meeting-day@1 meeting-day@2` print the checked-in example, and `--json` prints the golden JSON under `examples/golden/`, which the CLI is tested against byte for byte.
+
+TruthApp and KnowShowGo were not installed in the checkout, so step 1 fell to its fallback: `src/adapters/fixture/` is a strict reader for a TruthApp-shaped snapshot and is labelled as a stand-in in its module doc. No import paths from those repositories are pinned yet; the adapter boundary (`readSnapshot` → `Snapshot`) is where they will plug in, and R1/R2 consume only that boundary. Labels are read as reported and bound by a content commit (SHA-256 over the canonical graph), never recomputed here. The fixture revisions `meeting-day@1` and `meeting-day@2` are pinned by commit in `examples/meeting-day/case.json`.
+
+Delivered: R0 prototypes with structural matching and typed ambiguity errors and no enrollment data; R1 `deriveRecord` with the existence, targeting, label and evaluator-pin checks, every alternative and the selection source recorded, contested / defeated / unselected flags, `status=advisory` always, deterministic body with observation time outside it; R2 `explain` and `diff` with cycle detection, unresolved dependencies, and a staging-blocked flag on missing evidence. The tests cover a support, a rebuttal, an undercut, two kinds of cycle, a missing argument, an altered evaluator version (rejected against the pin; flagged by diff when unpinned), reordered input, repeated runs, deletion of a referenced claim (rejected at three layers), and prototype ambiguity.
+
+Not done, by rule: nothing from R3 up, no staging state machine, no admission store, no HumanKey or KeyChain client, and the Python tally below stays documentation. Rollback: revert the implementation commits; the design documents are unaffected.
+
 ## First PR • produce a reasoned record without taking a vote
 
 1. Inspect [TruthApp](https://github.com/lehelkovach/truth-app) fixtures and evaluator exports and [KnowShowGo](https://github.com/lehelkovach/knowshowgo) prototype registration. Pin source revisions and record the actual supported import paths. Reuse those evaluators and prototype matching. If uninstalled, implement a strict fixture adapter and label it as such.

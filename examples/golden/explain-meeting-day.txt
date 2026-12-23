@@ -1,0 +1,79 @@
+GovernChain explanation (advisory) for meeting-day@2
+Decision   decision:e540f22b12be4c5a
+Commit     273905bd937010272f509f0b3d491278b89d496fc0bdc8930074e3bcd7e8b86c
+Evaluator  grounded-semantics@1.0.0
+Motion     The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter.
+Effect     Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00, effective from the first meeting of the next quarter.
+Claim      c-motion [established]
+
+Selection
+---------
+a-for [accepted]
+source: case.json: the proposer's stated reason for the motion, as revised
+  supported by a-attendance [accepted]
+  rebutted by a-stay [rejected]
+  undercut by a-undercut [rejected]
+flags: none
+
+Arguments (walk order)
+----------------------
+a-for [accepted]  c-attendance + c-availability + c-childcare  =>  c-motion
+  "available" -> coop-a/concept/available-to-attend
+  "regular meeting" -> coop-a/concept/regular-meeting
+  <- REBUTS a-stay [rejected]
+  <- SUPPORTS a-attendance [accepted]
+  <- UNDERCUTS a-undercut [rejected]
+a-stay [rejected]  c-council-conflict  =>  c-stay
+  "district council" -> coop-a/concept/district-council
+  <- REBUTS a-council-moved [accepted]
+  -> REBUTS a-for
+a-council-moved [accepted]  c-council-moved  =>  c-no-conflict
+  "district council" -> coop-a/concept/district-council
+  -> REBUTS a-stay
+a-attendance [accepted]  c-attendance  =>  c-time-no-longer-serves
+  "quorum" -> coop-a/concept/quorum-bylaw-4.2
+  -> SUPPORTS a-for
+a-undercut [rejected]  c-survey-excluded  =>  c-survey-unreliable
+  "availability survey" -> coop-a/concept/survey-2026-10
+  <- REBUTS a-followup [accepted]
+  -> UNDERCUTS a-for
+a-followup [accepted]  c-followup  =>  c-survey-covers
+  "availability survey" -> coop-a/concept/survey-2026-10
+  -> REBUTS a-undercut
+
+Claims
+------
+c-attendance [established, sourced]  Attendance at the Tuesday meeting fell below quorum in four of the last six months.
+  evidence ev-minutes-2026h1: Meeting minutes, January to June 2026 (attendance tallies)
+c-availability [established, sourced]  A majority of members are available on Thursday evenings.
+  evidence ev-survey-2026: October 2026 member availability survey (email)
+  evidence ev-survey-2026-followup: November 2026 follow-up availability survey (paper)
+c-childcare [open, assumption]  Childcare at the hall is available on Thursday evenings.
+c-council-conflict [defeated, sourced]  Thursday evenings conflict with the district council meeting that cooperative delegates attend.
+  evidence ev-council-calendar: District council published meeting calendar, 2026
+c-council-moved [established, sourced]  The district council moved its meeting to Monday evenings from January 2027.
+  evidence ev-council-notice: District council notice of meeting-day change, effective January 2027
+c-followup [established, sourced]  A follow-up paper survey reached every member without an email address.
+  evidence ev-survey-2026-followup: November 2026 follow-up availability survey (paper)
+c-motion [established, derived]  The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter.
+c-no-conflict [established, derived]  Thursday evenings no longer conflict with the district council meeting.
+c-stay [defeated, derived]  The cooperative keeps its regular meeting on Tuesday evening.
+c-survey-covers [established, derived]  The combined surveys cover the whole membership.
+c-survey-excluded [established, sourced]  The availability survey excluded members without an email address.
+  evidence ev-survey-method-note: Methodology note attached to the October 2026 availability survey
+c-survey-unreliable [defeated, derived]  The availability survey does not establish Thursday availability for the membership.
+c-time-no-longer-serves [established, derived]  The Tuesday evening slot no longer serves the membership.
+
+Cycles
+------
+none
+
+Unresolved
+----------
+assumption        c-childcare is held without sources
+
+Completeness
+------------
+complete: every cited evidence item is present
+staging not blocked by this explanation
+status: advisory. This record carries no authority; staging and binding are later rungs.
