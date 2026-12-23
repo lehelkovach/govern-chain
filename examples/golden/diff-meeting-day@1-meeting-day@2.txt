@@ -1,0 +1,77 @@
+GovernChain diff meeting-day@1 -> meeting-day@2
+from  commit 2580d3144294b6918289e1f94a3eb7b6577a6015704d2225bd8b8a7708803ac5  decision decision:a654f345d276027d
+to    commit 273905bd937010272f509f0b3d491278b89d496fc0bdc8930074e3bcd7e8b86c  decision decision:e540f22b12be4c5a
+flags: COMMIT_CHANGED, COMPLETENESS_CHANGED, MOTION_CLAIM_LABEL_CHANGED, MOTION_TEXT_CHANGED, REQUESTED_EFFECT_CHANGED, SELECTION_LABEL_CHANGED, STAGING_BLOCK_CHANGED
+
+Motion
+------
+text:
+  - The cooperative moves its regular meeting from Tuesday evening to Thursday evening.
+  + The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter.
+effect:
+  - Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00.
+  + Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00, effective from the first meeting of the next quarter.
+evaluator: unchanged
+motion claim label: open -> established
+
+Selection
+---------
+argument: unchanged
+label: undecided -> accepted
+flags removed: SELECTION_CONTESTED, SELECTION_UNDECIDED
+
+Claims
+------
++ c-council-moved
++ c-followup
++ c-no-conflict
++ c-survey-covers
+~ c-availability
+    label: open -> established
+    sources: ["ev-survey-2026"] -> ["ev-survey-2026","ev-survey-2026-followup"]
+~ c-council-conflict
+    label: established -> defeated
+~ c-motion
+    label: open -> established
+    text: The cooperative moves its regular meeting from Tuesday evening to Thursday evening. -> The cooperative moves its regular meeting from Tuesday evening to Thursday evening, starting with the first meeting of the next quarter.
+~ c-stay
+    label: open -> defeated
+~ c-survey-unreliable
+    label: established -> defeated
+
+Arguments
+---------
++ a-council-moved
++ a-followup
+~ a-for
+    grounding: [{"symbol":"available","concept":null,"candidates":["coop-a/concept/available-on-call","coop-a/concept/available-to-attend"]},{"symbol":"regular meeting","concept":"coop-a/concept/regular-meeting"}] -> [{"symbol":"available","concept":"coop-a/concept/available-to-attend"},{"symbol":"regular meeting","concept":"coop-a/concept/regular-meeting"}]
+    label: undecided -> accepted
+~ a-stay
+    label: accepted -> rejected
+~ a-undercut
+    label: accepted -> rejected
+
+Edges
+-----
++ REBUTS a-council-moved -> a-stay
++ REBUTS a-followup -> a-undercut
+
+Evidence
+--------
++ ev-council-notice
++ ev-survey-2026
++ ev-survey-2026-followup
+
+Unresolved
+----------
+- ambiguous term    "available" in a-for could be coop-a/concept/available-on-call or coop-a/concept/available-to-attend
+- undecided         a-for was left undecided by the evaluator
+- missing evidence  ev-survey-2026 cited by c-availability is not in the snapshot
+- open claim        c-availability is neither established nor defeated
+- open claim        c-motion is neither established nor defeated
+- open claim        c-stay is neither established nor defeated
+
+Completeness
+------------
+complete: false -> true
+staging blocked: true -> false

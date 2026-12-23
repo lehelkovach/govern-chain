@@ -1,0 +1,312 @@
+{
+  "explanationVersion": "govern-chain.explanation/1",
+  "decisionRef": "decision:a654f345d276027d",
+  "motionRef": "meeting-day@1",
+  "motionText": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening.",
+  "requestedEffect": "Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00.",
+  "motionClaimRef": "c-motion",
+  "motionClaimLabel": "open",
+  "status": "advisory",
+  "commit": "2580d3144294b6918289e1f94a3eb7b6577a6015704d2225bd8b8a7708803ac5",
+  "evaluator": {
+    "id": "grounded-semantics",
+    "version": "1.0.0"
+  },
+  "selection": {
+    "argumentRef": "a-for",
+    "source": "case.json: the proposer's stated reason for the motion",
+    "label": "undecided",
+    "supporters": [
+      {
+        "argumentRef": "a-attendance",
+        "label": "accepted"
+      }
+    ],
+    "attackers": [
+      {
+        "argumentRef": "a-stay",
+        "type": "REBUTS",
+        "label": "accepted"
+      },
+      {
+        "argumentRef": "a-undercut",
+        "type": "UNDERCUTS",
+        "label": "accepted"
+      }
+    ],
+    "flags": [
+      "SELECTION_CONTESTED",
+      "SELECTION_UNDECIDED"
+    ]
+  },
+  "roots": [
+    "a-for",
+    "a-attendance",
+    "a-stay",
+    "a-undercut"
+  ],
+  "walkOrder": [
+    "a-for",
+    "a-stay",
+    "a-attendance",
+    "a-undercut"
+  ],
+  "arguments": [
+    {
+      "argumentRef": "a-attendance",
+      "label": "accepted",
+      "conclusion": "c-time-no-longer-serves",
+      "premises": [
+        "c-attendance"
+      ],
+      "grounding": [
+        {
+          "symbol": "quorum",
+          "concept": "coop-a/concept/quorum-bylaw-4.2"
+        }
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "argumentRef": "a-for",
+          "type": "SUPPORTS"
+        }
+      ]
+    },
+    {
+      "argumentRef": "a-for",
+      "label": "undecided",
+      "conclusion": "c-motion",
+      "premises": [
+        "c-attendance",
+        "c-availability",
+        "c-childcare"
+      ],
+      "grounding": [
+        {
+          "symbol": "available",
+          "concept": null,
+          "candidates": [
+            "coop-a/concept/available-on-call",
+            "coop-a/concept/available-to-attend"
+          ]
+        },
+        {
+          "symbol": "regular meeting",
+          "concept": "coop-a/concept/regular-meeting"
+        }
+      ],
+      "incoming": [
+        {
+          "argumentRef": "a-stay",
+          "type": "REBUTS",
+          "label": "accepted"
+        },
+        {
+          "argumentRef": "a-attendance",
+          "type": "SUPPORTS",
+          "label": "accepted"
+        },
+        {
+          "argumentRef": "a-undercut",
+          "type": "UNDERCUTS",
+          "label": "accepted"
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "argumentRef": "a-stay",
+      "label": "accepted",
+      "conclusion": "c-stay",
+      "premises": [
+        "c-council-conflict"
+      ],
+      "grounding": [
+        {
+          "symbol": "district council",
+          "concept": "coop-a/concept/district-council"
+        }
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "argumentRef": "a-for",
+          "type": "REBUTS"
+        }
+      ]
+    },
+    {
+      "argumentRef": "a-undercut",
+      "label": "accepted",
+      "conclusion": "c-survey-unreliable",
+      "premises": [
+        "c-survey-excluded"
+      ],
+      "grounding": [
+        {
+          "symbol": "availability survey",
+          "concept": "coop-a/concept/survey-2026-10"
+        }
+      ],
+      "incoming": [],
+      "outgoing": [
+        {
+          "argumentRef": "a-for",
+          "type": "UNDERCUTS"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "claimRef": "c-attendance",
+      "text": "Attendance at the Tuesday meeting fell below quorum in four of the last six months.",
+      "basis": "sourced",
+      "label": "established",
+      "sources": [
+        {
+          "evidenceRef": "ev-minutes-2026h1",
+          "resolved": true,
+          "title": "Meeting minutes, January to June 2026 (attendance tallies)"
+        }
+      ],
+      "concludedBy": []
+    },
+    {
+      "claimRef": "c-availability",
+      "text": "A majority of members are available on Thursday evenings.",
+      "basis": "sourced",
+      "label": "open",
+      "sources": [
+        {
+          "evidenceRef": "ev-survey-2026",
+          "resolved": false,
+          "title": null
+        }
+      ],
+      "concludedBy": []
+    },
+    {
+      "claimRef": "c-childcare",
+      "text": "Childcare at the hall is available on Thursday evenings.",
+      "basis": "assumption",
+      "label": "open",
+      "sources": [],
+      "concludedBy": []
+    },
+    {
+      "claimRef": "c-council-conflict",
+      "text": "Thursday evenings conflict with the district council meeting that cooperative delegates attend.",
+      "basis": "sourced",
+      "label": "established",
+      "sources": [
+        {
+          "evidenceRef": "ev-council-calendar",
+          "resolved": true,
+          "title": "District council published meeting calendar, 2026"
+        }
+      ],
+      "concludedBy": []
+    },
+    {
+      "claimRef": "c-motion",
+      "text": "The cooperative moves its regular meeting from Tuesday evening to Thursday evening.",
+      "basis": "derived",
+      "label": "open",
+      "sources": [],
+      "concludedBy": [
+        "a-for"
+      ]
+    },
+    {
+      "claimRef": "c-stay",
+      "text": "The cooperative keeps its regular meeting on Tuesday evening.",
+      "basis": "derived",
+      "label": "open",
+      "sources": [],
+      "concludedBy": [
+        "a-stay"
+      ]
+    },
+    {
+      "claimRef": "c-survey-excluded",
+      "text": "The availability survey excluded members without an email address.",
+      "basis": "sourced",
+      "label": "established",
+      "sources": [
+        {
+          "evidenceRef": "ev-survey-method-note",
+          "resolved": true,
+          "title": "Methodology note attached to the October 2026 availability survey"
+        }
+      ],
+      "concludedBy": []
+    },
+    {
+      "claimRef": "c-survey-unreliable",
+      "text": "The availability survey does not establish Thursday availability for the membership.",
+      "basis": "derived",
+      "label": "established",
+      "sources": [],
+      "concludedBy": [
+        "a-undercut"
+      ]
+    },
+    {
+      "claimRef": "c-time-no-longer-serves",
+      "text": "The Tuesday evening slot no longer serves the membership.",
+      "basis": "derived",
+      "label": "established",
+      "sources": [],
+      "concludedBy": [
+        "a-attendance"
+      ]
+    }
+  ],
+  "cycles": [],
+  "unresolved": [
+    {
+      "kind": "missing-evidence",
+      "claimRef": "c-availability",
+      "evidenceRef": "ev-survey-2026"
+    },
+    {
+      "kind": "undecided-argument",
+      "argumentRef": "a-for"
+    },
+    {
+      "kind": "open-claim",
+      "claimRef": "c-availability"
+    },
+    {
+      "kind": "open-claim",
+      "claimRef": "c-motion"
+    },
+    {
+      "kind": "open-claim",
+      "claimRef": "c-stay"
+    },
+    {
+      "kind": "assumption",
+      "claimRef": "c-childcare"
+    },
+    {
+      "kind": "ambiguous-grounding",
+      "argumentRef": "a-for",
+      "symbol": "available",
+      "candidates": [
+        "coop-a/concept/available-on-call",
+        "coop-a/concept/available-to-attend"
+      ]
+    }
+  ],
+  "missingEvidence": [
+    "ev-survey-2026"
+  ],
+  "complete": false,
+  "stagingBlocked": true,
+  "stagingBlockedReasons": [
+    "MISSING_EVIDENCE ev-survey-2026 cited by c-availability"
+  ]
+}

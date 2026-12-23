@@ -1,0 +1,70 @@
+GovernChain explanation (advisory) for meeting-day@1
+Decision   decision:a654f345d276027d
+Commit     2580d3144294b6918289e1f94a3eb7b6577a6015704d2225bd8b8a7708803ac5
+Evaluator  grounded-semantics@1.0.0
+Motion     The cooperative moves its regular meeting from Tuesday evening to Thursday evening.
+Effect     Update the standing meeting rule from Tuesday 19:00 to Thursday 19:00.
+Claim      c-motion [open]
+
+Selection
+---------
+a-for [undecided]
+source: case.json: the proposer's stated reason for the motion
+  supported by a-attendance [accepted]
+  rebutted by a-stay [accepted]
+  undercut by a-undercut [accepted]
+flags: SELECTION_CONTESTED, SELECTION_UNDECIDED
+
+Arguments (walk order)
+----------------------
+a-for [undecided]  c-attendance + c-availability + c-childcare  =>  c-motion
+  "available" -> ? (coop-a/concept/available-on-call | coop-a/concept/available-to-attend)
+  "regular meeting" -> coop-a/concept/regular-meeting
+  <- REBUTS a-stay [accepted]
+  <- SUPPORTS a-attendance [accepted]
+  <- UNDERCUTS a-undercut [accepted]
+a-stay [accepted]  c-council-conflict  =>  c-stay
+  "district council" -> coop-a/concept/district-council
+  -> REBUTS a-for
+a-attendance [accepted]  c-attendance  =>  c-time-no-longer-serves
+  "quorum" -> coop-a/concept/quorum-bylaw-4.2
+  -> SUPPORTS a-for
+a-undercut [accepted]  c-survey-excluded  =>  c-survey-unreliable
+  "availability survey" -> coop-a/concept/survey-2026-10
+  -> UNDERCUTS a-for
+
+Claims
+------
+c-attendance [established, sourced]  Attendance at the Tuesday meeting fell below quorum in four of the last six months.
+  evidence ev-minutes-2026h1: Meeting minutes, January to June 2026 (attendance tallies)
+c-availability [open, sourced]  A majority of members are available on Thursday evenings.
+  evidence ev-survey-2026: MISSING
+c-childcare [open, assumption]  Childcare at the hall is available on Thursday evenings.
+c-council-conflict [established, sourced]  Thursday evenings conflict with the district council meeting that cooperative delegates attend.
+  evidence ev-council-calendar: District council published meeting calendar, 2026
+c-motion [open, derived]  The cooperative moves its regular meeting from Tuesday evening to Thursday evening.
+c-stay [open, derived]  The cooperative keeps its regular meeting on Tuesday evening.
+c-survey-excluded [established, sourced]  The availability survey excluded members without an email address.
+  evidence ev-survey-method-note: Methodology note attached to the October 2026 availability survey
+c-survey-unreliable [established, derived]  The availability survey does not establish Thursday availability for the membership.
+c-time-no-longer-serves [established, derived]  The Tuesday evening slot no longer serves the membership.
+
+Cycles
+------
+none
+
+Unresolved
+----------
+missing evidence  ev-survey-2026 cited by c-availability is not in the snapshot
+undecided         a-for was left undecided by the evaluator
+open claim        c-availability is neither established nor defeated
+open claim        c-motion is neither established nor defeated
+open claim        c-stay is neither established nor defeated
+assumption        c-childcare is held without sources
+ambiguous term    "available" in a-for could be coop-a/concept/available-on-call or coop-a/concept/available-to-attend
+
+Completeness
+------------
+INCOMPLETE: cited evidence is missing
+staging blocked: MISSING_EVIDENCE ev-survey-2026 cited by c-availability
+status: advisory. This record carries no authority; staging and binding are later rungs.
